@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   
   <title>Frontend Mentor | Interactive card details form</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
     .attribution { font-size: 11px; text-align: center; }
     .attribution a { color: hsl(228, 45%, 44%); }
@@ -17,47 +18,79 @@
 </head>
 <body>
 
-
   <div class="container">
+
+    <!-- parte da esquerda (background e afins) -->
     <div class="left" style="background-image: url(./images/bg-main-desktop.png);"></div>
 
+    <!-- parte da direita (formulário) -->
     <div class="right">
-      <form>
-        <label for="">CARDHOLDER NAME</label>
-        <input type="text">
-        <label for="">CARD NAME</label>
-        <input type="text">
-        <label  for="validade">VALIDADE (MM/AA):</label>
-        <div>
-           
-        <input class="input-left" type="text">
-        <input class="input-right" type="text">
+
+      <!-- formulário -->
+      <form id="card-form">
+        <label>CARDHOLDER NAME *</label>
+        <input type="text" id="cardholder" oninput="permitirApenasLetras(this)" maxlength="30">
+        <span class="error" id="name-error">Mensagem de erro</span>
+
+        <label>CARD NUMBER *</label>
+        <input type="number" id="card-number" maxlength="16">
+        <span class="error" id="number-error"></span>
+
+        <div class="row">
+          <div class="col">
+            <label>EXP. DATE (MM/YY) *</label>
+            <div class="exp-wrapper">
+              <input type="number" placeholder="MM" id="month" maxlength="2">
+              <span class="error" id="month-error"></span>
+              <input type="number" placeholder="YY" id="year" maxlength="2">
+              <span class="error" id="year-error"></span>
+            </div>
+          </div>
+
+          <div class="col cvc-wrapper">
+            <label>CVC *</label>
+            <input class="cvc-input" id="cvc-input" type="number" placeholder="e.g. 123" maxlength="3">
+            <span class="error" id="cvc-error"></span>
+          </div>
         </div>
-       <label for="cvc">CVC</label>
-       <input type="text">
+
+        <button type="submit" id="confirm-btn">CONFIRM</button>
       </form>
     </div>
 
+
+    <!-- cartões -->
     <div class="card-wrapper">
-      <div class="card front"></div>
-      <div class="card back"></div>
+      <div class="card front">
+        <!-- dois circulos -->
+        
+          <div class="big circle"></div>
+          <div class="small circle"></div>
+        
+        <!-- numero do cartao -->
+         <div class="card-number" id="front-number">0000 0000 0000 0000</div>
+         <!-- nome -->
+         <div class="card-name" id="front-name">YOUR  NAME HERE</div>
+         <!-- data -->
+
+         <div class="date" id="date">
+          <!-- span mês -->
+          <span id="month-card">00</span>
+          <!-- span barra -->
+          <span>/</span>
+          <!-- span ano -->
+          <span id="year-card">00</span>
+        </div>
+      </div>
+
+      <!-- parte de trás -->
+      <div class="card back">
+        <div class="cvc" id="cvc">000</div>
+      </div>
     </div>
 
-   
-  </div>
-   
   </div>
 
-  <!-- <div class="card" style="background-image: url(./images/bg-card-front.png);">
-  <div class="card-circle"></div>
-  <div class="card-number">0000 0000 0000 0000</div>
-  <div class="card-name">JANE APPLESEED</div>
-  <div class="card-exp">00/00</div>
-</div> -->
-
-
- 
-  
-  
+  <script src="scripts.js"></script>
 </body>
 </html>
